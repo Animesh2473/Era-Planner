@@ -1,0 +1,4 @@
+-r requirements-focus.txt
+deepface==0.0.106
+tensorflow==2.17.1
+tf-keras==2.17.0

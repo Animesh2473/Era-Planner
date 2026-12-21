@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f1eb">
+<script>try{if(localStorage.getItem('era-sidebar-collapsed')==='true')document.documentElement.classList.add('sidebar-remembered')}catch(e){}</script>
+ <title>Era Planner Simple — Your lifelong planner</title>
+<link rel="icon" type="image/png" href="assets/era-logo-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="simple-view.css">
+<link rel="stylesheet" href="sidebar.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="plannerSidebar" aria-label="Planner sidebar">
+    <a class="brand" href="#today" aria-label="Era Planner home"><img class="brand-mark" src="assets/era-logo-128.png" alt=""><small>PLANNER</small></a>
+    <button type="button" class="drawer-close" id="drawerClose" aria-label="Close navigation">×</button>
+     <div class="nav-label">YOUR PLANNER</div>
+    <nav id="navigation" aria-label="Planner sections"></nav>
+    <div class="sidebar-bottom">
+      <button type="button" class="support-link" id="supportButton" data-sidebar-label="Buy me a coffee" aria-label="Buy me a coffee"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13v7a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8Zm13 1h2a3 3 0 0 1 0 6h-2M8 3v2m5-2v2M3 22h16"/></svg><span>Buy me a coffee</span></button>
+       <div class="reminder"><div class="reminder-icon" id="reminderIcon"></div><strong>There’s no behind.<br>You’re right on time.</strong><small>YOUR REMINDER</small></div>
+      <button class="profile" id="profileButton" aria-label="Edit profile" data-sidebar-label="Edit profile"><span class="avatar">M</span><span><b>My space</b><small>Just for me</small></span><span class="profile-more">···</span></button>
+    </div>
+  </aside>
+  <button type="button" class="sidebar-backdrop" id="sidebarBackdrop" aria-label="Close navigation" tabindex="-1"></button>
+  <div class="workspace">
+    <header class="topbar"><div class="crumb"><button type="button" class="sidebar-toggle" id="sidebarToggle" aria-label="Collapse sidebar" aria-controls="plannerSidebar" aria-expanded="true"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg></button><span>My planner</span><span id="crumbArrow"></span><b id="crumbPage">2027</b></div><div class="top-actions"><button class="customize-toggle" id="focusButton">Focus</button><button class="customize-toggle" id="customizeToggle" aria-pressed="false">Customize</button><button class="customize-toggle" id="settingsButton">Settings</button><span class="save-status"><i></i><span id="saveLabel">Sample plan</span></span><button class="icon-button help" id="helpButton" aria-label="Planner guide">?</button><button class="avatar" id="topProfile" aria-label="Edit profile">M</button></div></header>
+    <main id="main"></main>
+    <footer>ERA PLANNER <span>·</span> Made for your next chapter</footer>
+  </div>
+</div>
+<dialog id="modal"><form id="modalForm"><div class="modal-top"><div><div class="eyebrow">YOUR SPACE</div><h2 id="modalTitle"></h2></div><button type="button" class="icon-button" id="closeModal" aria-label="Close dialog">×</button></div><div id="modalBody"></div><div class="modal-actions" id="modalActions"></div></form></dialog>
+<dialog id="supportDialog" class="support-dialog" aria-labelledby="supportTitle">
+  <div class="support-heading"><div><div class="eyebrow">SUPPORT THE PROJECT</div><h2 id="supportTitle">Buy me a coffee</h2></div><button type="button" class="icon-button" id="supportClose" aria-label="Close support dialog">×</button></div>
+  <p class="muted">If Era Planner helps you, you can support its development with a voluntary UPI contribution.</p>
+  <img class="support-qr" src="assets/support-qr.png" alt="UPI payment QR code for Animesh Kewale" width="800" height="800">
+  <div class="support-payee"><b>Animesh Kewale</b><span>UPI ID</span><code id="supportUpi">avk2473-1@okhdfcbank</code></div>
+  <button type="button" class="button primary" id="copyUpi">Copy UPI ID</button>
+  <p class="muted" id="supportStatus" role="status" aria-live="polite">Scan with a UPI app and verify the recipient before paying.</p>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<aside id="focusDock" class="focus-dock" aria-label="Focus session" hidden></aside>
+<script src="planner-bootstrap.js"></script>
+<script src="planner-persistence.js"></script>
+<script src="recurrence.js"></script>
+<script src="app.js"></script>
+<script src="features.js"></script>
+<script src="customize.js"></script>
+<script src="focus.js"></script>
+<script src="settings.js"></script>
+<script src="ai-settings-view.js"></script>
+<script src="calendar-view.js"></script>
+<script src="insights-view.js"></script>
+<script src="simple-view.js"></script>
+<script src="sidebar.js"></script>
+<script src="support.js"></script>
+</body>
+</html>

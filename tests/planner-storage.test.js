@@ -1,0 +1,23 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const os=require('node:os');
+const path=require('node:path');
+const dir=fs.mkdtempSync(path.join(os.tmpdir(),'era-planner-save-test-'));
+process.env.PLANNER_DATA_DIR=dir;
+const storage=require('../planner-storage');
+const state={name:'My space',tasks:{},habits:[],goals:[],reflections:{},chat:[],preferences:{theme:'sage'}};
+test('saves settings, retains a previous copy and detects concurrent edits',()=>{
+  assert.equal(storage.read().state,null);
+  const first=storage.write(state,null);
+  assert.ok(first.revision);
+  assert.equal(storage.read().state.preferences.theme,'sage');
+  assert.equal(storage.write({...state,name:'Stale'},null).conflict,true);
+  const second=storage.write({...state,name:'Updated'},first.revision);
+  assert.equal(storage.read().state.name,'Updated');
+  assert.notEqual(first.revision,second.revision);
+  const backup=JSON.parse(fs.readFileSync(path.join(dir,'planner-state.json.bak'),'utf8'));
+  assert.equal(backup.state.name,'My space');
+  assert.throws(()=>storage.write({name:'Invalid'},second.revision));
+});
+test.after(()=>{fs.rmSync(dir,{recursive:true,force:true});});

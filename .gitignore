@@ -1,0 +1,33 @@
+# Personal planner data and credentials
+planner-data/
+focus.local.json
+.env
+.env.*
+!.env.example
+**/planner_monitor_state.json
+**/monitor_state.json
+**/monitor_settings.json
+**/activity_log.csv
+**/ai-settings.json
+**/*.bak
+
+# Local environments, caches and generated output
+.venv/
+venv/
+node_modules/
+__pycache__/
+*.py[cod]
+*.log
+*.tmp
+*.pid
+.build/
+dist/
+release/
+*.exe
+*.dll
+*.h5
+.deepface/
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

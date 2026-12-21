@@ -1,0 +1,73 @@
+/* The workspace and rail share one animated grid track. */
+.app{--rail-wide:242px;--rail-narrow:72px;--rail-width:var(--rail-wide);display:grid;grid-template-columns:var(--rail-width) minmax(0,1fr);transition:grid-template-columns 260ms cubic-bezier(.22,.7,.25,1)}
+.app.sidebar-collapsed{--rail-width:var(--rail-narrow)}
+@media(min-width:801px){.sidebar-remembered .app:not(.sidebar-ready){--rail-width:var(--rail-narrow);transition:none}}
+.app:not(.sidebar-ready) .sidebar{transition:none}
+.app .sidebar{width:var(--rail-width);min-width:0;height:100vh;height:100dvh;position:sticky;top:0;padding:12px 11px 14px;overflow:hidden;transition:width 260ms cubic-bezier(.22,.7,.25,1);z-index:5}
+.sidebar .brand{height:48px;flex:none;gap:10px;white-space:nowrap;padding-left:2px}
+.sidebar .brand-mark{width:44px;height:44px;flex:none}
+.sidebar .nav-label{margin:35px 9px 12px;white-space:nowrap;flex:none}
+.sidebar nav{display:flex;flex-direction:column;flex:1;min-height:0;gap:4px;overflow-x:hidden;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.sidebar .nav-link{position:relative;flex:none;min-height:43px;padding:10px 11px;gap:13px;border:1px solid transparent;border-radius:12px;white-space:nowrap}
+.sidebar .nav-link.active{border-color:color-mix(in srgb,var(--rose) 20%,transparent)}
+.sidebar .nav-link .icon{width:21px;height:21px}
+.sidebar .nav-text,.sidebar .brand small,.sidebar .profile>span:not(.avatar),.sidebar .nav-label{transition:opacity 150ms ease}
+.sidebar .sidebar-bottom{flex:none;margin-top:12px}
+.sidebar .sidebar-bottom{display:block}
+.sidebar .profile{padding:12px 3px 0;min-height:54px;white-space:nowrap}
+.sidebar .more-nav-toggle{display:flex;justify-content:space-between;align-items:center;width:100%;padding:11px 10px;margin-top:8px;border-top:1px solid var(--line);color:var(--muted);font-weight:700;text-align:left;white-space:nowrap}
+.more-nav-toggle span{transition:transform 180ms ease}
+.nav-sections-open .more-nav-toggle span{transform:rotate(180deg)}
+.sidebar-groups{display:none}
+.nav-sections-open .sidebar-groups{display:block}
+.simple-nav-group{padding:6px 0}
+.simple-nav-group>div{white-space:nowrap}
+.sidebar-toggle,.drawer-close{display:grid;place-items:center;width:36px;height:36px;flex:none;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--muted)}
+.sidebar-toggle:hover,.drawer-close:hover{color:var(--ink);background:var(--pink)}
+.sidebar-toggle .icon{width:19px;height:19px}
+.drawer-close,.sidebar-backdrop{display:none}
+.sidebar-backdrop[hidden]{display:none!important}
+.sidebar-collapsed .sidebar .brand{padding-left:2px}
+.sidebar-collapsed .sidebar .brand small,.sidebar-collapsed .sidebar .nav-text,.sidebar-collapsed .sidebar .profile>span:not(.avatar){opacity:0;visibility:hidden;position:absolute;pointer-events:none}
+.sidebar-collapsed .sidebar .nav-label{opacity:0;visibility:hidden}
+.sidebar-collapsed .sidebar .nav-link{justify-content:flex-start;gap:0;padding:10px 12px}
+.sidebar-collapsed .sidebar .nav-link .badge{position:absolute;top:4px;right:3px;width:8px;height:8px;min-width:0;padding:0;font-size:0;border:1px solid var(--side);border-radius:50%;background:var(--rose)}
+.sidebar-collapsed .sidebar .more-nav-toggle,.sidebar-collapsed .sidebar .simple-nav-group>div{display:none}
+.sidebar-collapsed .sidebar .sidebar-groups{display:block}
+.sidebar-collapsed .sidebar .simple-nav-group{padding:3px 0;border-top:1px solid var(--line)}
+.sidebar-collapsed .sidebar .profile{justify-content:center;padding:12px 0 0}
+.sidebar-collapsed .sidebar .profile .avatar{width:38px;height:38px}
+.sidebar-tooltip{position:fixed;z-index:1000;pointer-events:none;padding:7px 11px;border:1px solid var(--line);border-radius:8px;background:var(--ink);color:var(--paper);font-size:13px;box-shadow:var(--shadow);white-space:nowrap}
+.sidebar-tooltip[hidden]{display:none}
+.support-link{display:flex;align-items:center;gap:12px;width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:12px;color:var(--ink);font-weight:700;text-align:left;white-space:nowrap;background:var(--paper)}
+.support-link:hover{background:var(--pink)}
+.support-link .icon{width:21px;height:21px}
+.sidebar-collapsed .support-link{padding:10px 12px}
+.sidebar-collapsed .support-link span{display:none}
+.support-dialog{width:min(400px,calc(100% - 28px));max-height:calc(100% - 28px);overflow:auto}
+.support-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.support-qr{display:block;width:min(100%,245px);height:auto;margin:16px auto;border:1px solid var(--line);border-radius:12px;background:white}
+.support-payee{display:grid;gap:3px;margin-bottom:12px;overflow-wrap:anywhere}
+.support-payee span,.support-dialog #supportStatus{font-size:12px;color:var(--muted)}
+.support-dialog #supportStatus{margin-top:10px}
+@media(max-width:800px){
+  .app{display:block;transition:none}
+  .app .sidebar{position:fixed;left:0;top:0;width:min(280px,calc(100vw - 48px));height:100vh;height:100dvh;z-index:101;transform:translateX(-105%);visibility:hidden;transition:transform 260ms cubic-bezier(.22,.7,.25,1),visibility 0s linear 260ms}
+  .app.drawer-open .sidebar{transform:translateX(0);visibility:visible;transition:transform 260ms cubic-bezier(.22,.7,.25,1),visibility 0s}
+  .drawer-close{position:absolute;top:17px;right:12px}
+  .sidebar-backdrop{display:block;position:fixed;inset:0;z-index:100;background:#20152370;opacity:0;visibility:hidden;transition:opacity 260ms ease,visibility 0s linear 260ms}
+  .drawer-open .sidebar-backdrop{opacity:1;visibility:visible;transition:opacity 260ms ease,visibility 0s}
+  body.drawer-open{overflow:hidden}
+  .sidebar nav{align-items:stretch;flex-wrap:nowrap;overflow-y:auto;margin-top:0;padding-bottom:0}
+  .sidebar .nav-label{display:block}
+  .sidebar .nav-link{width:100%;padding:10px 11px}
+  .sidebar .badge{display:block}
+  .topbar .crumb{gap:8px}
+}
+@media(max-width:570px){
+  .topbar{height:auto;min-height:56px;padding-top:8px;padding-bottom:8px;flex-wrap:wrap;gap:8px}
+  .topbar .top-actions{gap:8px;flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){
+  .app,.app .sidebar,.sidebar-backdrop,.sidebar *{transition:none!important;scroll-behavior:auto!important}
+}
