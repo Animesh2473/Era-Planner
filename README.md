@@ -174,3 +174,14 @@ node docs/capture-screenshots.cjs
 Use Node.js 22 or newer for the browser automation scripts. Set `CHROME_BINARY` to your Chromium executable if the default Windows Chrome path is unavailable. The screenshot script creates synthetic data and writes PNGs to `docs/screenshots/`.
 
 This repository contains the website and local backend. Desktop installers and build artifacts are distributed separately and are intentionally excluded from Git.
+
+## Community and project direction
+
+- [Roadmap](ROADMAP.md) — planned work and contribution opportunities.
+- [GitHub Discussions](https://github.com/Animesh2473/Era-Planner/discussions) — questions and ideas.
+- [Issue templates](.github/ISSUE_TEMPLATE) — report bugs, request features or improve documentation.
+- [Contributing](CONTRIBUTING.md) — development guidance.
+
+## License
+
+The original Era Planner code is available under the [MIT License](LICENSE). Third-party libraries, models and bundled components remain subject to their respective licenses. Review their notices and redistribution terms when building installers.
