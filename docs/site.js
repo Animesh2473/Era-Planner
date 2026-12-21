@@ -16,7 +16,7 @@ document.addEventListener('keydown', event => {
     menuToggle.focus();
   }
 });
-window.matchMedia('(min-width: 681px)').addEventListener('change', event => {
+window.matchMedia('(min-width: 701px)').addEventListener('change', event => {
   if (event.matches) closeMenu();
 });
 
